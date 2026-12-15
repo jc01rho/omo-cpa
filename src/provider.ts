@@ -153,6 +153,8 @@ export interface Stats {
 
 export const MAX_TOKENS_CEIL = 250000;
 export const DEFAULT_CONTEXT_WINDOW = 8192;
+// Owner, 2026-12-15: every Gemini model is capped at a 205k context window, matching the OmOMeow registry.
+export const GEMINI_CONTEXT_CAP = 205_000;
 export const DEFAULT_MAX_TOKENS = 4096;
 export const DEFAULT_MAX_TOKENS_FOR_DEFAULT_CONTEXT = 2048;
 
@@ -536,6 +538,7 @@ function toProviderModel(
     stats.defaultedContext++;
   }
   contextWindow = Math.min(contextWindow, 2_000_000);
+  if (/^gemini/i.test(model.id)) contextWindow = Math.min(contextWindow, GEMINI_CONTEXT_CAP);
 
   const reportedMax = stableLast ? 65_536 : curated?.maxTokens || model.maxTokens || 0;
   let maxTokens = reportedMax > 0
