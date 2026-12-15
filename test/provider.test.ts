@@ -178,6 +178,25 @@ function catalogModel(id: string, extra: Partial<CatalogModel> = {}): CatalogMod
   };
 }
 
+describe("gemini context cap", () => {
+  test("a Gemini model reporting 1M context and 250k output is capped to 205000 and a smaller output", () => {
+    const built = buildProviderRegistration({
+      catalog: [
+        catalogModel("gemini-4-neon-xhigh", { contextLength: 1_048_576, maxTokens: 250_000 }),
+        catalogModel("gemini-3.1-pro", { contextLength: 200_000, maxTokens: 64_000 }),
+        catalogModel("gpt-6-astra", { contextLength: 1_048_576, maxTokens: 64_000 }),
+      ],
+      contextOverrides: new Map(),
+      overrides: {},
+    });
+    const byId = new Map([...built.primaryModels, ...built.lastModels].map((m) => [m.id, m]));
+    expect(byId.get("gemini-4-neon-xhigh")?.contextWindow).toBe(205_000);
+    expect(byId.get("gemini-4-neon-xhigh")?.maxTokens).toBeLessThan(205_000);
+    expect(byId.get("gemini-3.1-pro")?.contextWindow).toBe(200_000);
+    expect(byId.get("gpt-6-astra")?.contextWindow).toBe(1_048_576);
+  });
+});
+
 describe("per-model cost broadcast", () => {
   test("a resolved cost replaces the zero the plugin used to publish", () => {
     const built = buildProviderRegistration({
