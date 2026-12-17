@@ -153,8 +153,8 @@ export interface Stats {
 
 export const MAX_TOKENS_CEIL = 250000;
 export const DEFAULT_CONTEXT_WINDOW = 8192;
-// Owner, 2026-12-15: every Gemini model is capped at a 495k context window, matching the OmOMeow registry.
-export const GEMINI_CONTEXT_CAP = 495_000;
+// Owner, 2026-12-15: every Gemini model is capped at a 1M context window, matching the OmOMeow registry.
+export const GEMINI_CONTEXT_CAP = 1_000_000;
 export const DEFAULT_MAX_TOKENS = 4096;
 export const DEFAULT_MAX_TOKENS_FOR_DEFAULT_CONTEXT = 2048;
 

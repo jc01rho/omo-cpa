@@ -190,8 +190,8 @@ describe("gemini context cap", () => {
       overrides: {},
     });
     const byId = new Map([...built.primaryModels, ...built.lastModels].map((m) => [m.id, m]));
-    expect(byId.get("gemini-4-neon-xhigh")?.contextWindow).toBe(495_000);
-    expect(byId.get("gemini-4-neon-xhigh")?.maxTokens).toBeLessThan(495_000);
+    expect(byId.get("gemini-4-neon-xhigh")?.contextWindow).toBe(1_000_000);
+    expect(byId.get("gemini-4-neon-xhigh")?.maxTokens).toBeLessThan(1_000_000);
     expect(byId.get("gemini-3.1-pro")?.contextWindow).toBe(200_000);
     expect(byId.get("gpt-6-astra")?.contextWindow).toBe(1_048_576);
   });
